@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente - Vinil Mania</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; background: #f5f5f3; }
+        h1 { color: #174031; }
+        .card { background: white; border-radius: 10px; padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; margin-top: 14px; }
+        input { width: 100%; padding: 10px 14px; border: 1px solid #d8d8d5; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+        .acoes { display: flex; gap: 12px; margin-top: 24px; }
+        .btn { flex: 1; padding: 12px; background: #174031; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; text-align: center; }
+        .btn-secondary { background: #888; text-decoration: none; display: block; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <h1 th:if="${cliente.id == null}">Novo cliente</h1>
+    <h1 th:if="${cliente.id != null}">Editar cliente</h1>
+
+    <div class="card">
+        <div th:if="${erro}" style="background:#fbeae8; color:#a33b2e; padding:12px 14px; border-radius:6px; margin-bottom:16px; font-size:14px;" th:text="${erro}"></div>
+        <form th:action="${cliente.id == null} ? @{/clientes/novo} : @{/clientes/{id}/editar(id=${cliente.id})}"
+              th:object="${cliente}" method="post">
+
+            <label>Nome</label>
+            <input type="text" th:field="*{nome}"/>
+
+            <label>CPF</label>
+            <input type="text" th:field="*{cpf}"/>
+
+            <label>Telefone</label>
+            <input type="text" th:field="*{telefone}"/>
+
+            <label>Sexo</label>
+            <input type="text" th:field="*{sexo}"/>
+
+            <label>Data de nascimento</label>
+            <input type="date" th:field="*{dataNascimento}"/>
+
+            <div th:if="${cliente.id == null}">
+                <label>E-mail</label>
+                <input type="email" th:field="*{email}"/>
+
+                <label>Senha</label>
+                <input type="password" th:field="*{senha}"/>
+            </div>
+
+            <div class="acoes">
+                <a th:href="@{/clientes}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn">Salvar</button>
+            </div>
+
+        </form>
+    </div>
+
+</body>
+</html>
